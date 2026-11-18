@@ -60,7 +60,7 @@ jobs:
     -   name: Mandatory Security Audit
         run: |
           # Production dependencies only, for both apps. Dev tooling (jest,
-          # nodemon, vitest) never ships to users, and some of its transitive
+          # vitest) never ships to users, and some of its transitive
           # deps (braces, sprintf-js) are flagged with NO patched version
           # available — a strict all-deps audit can never pass on those.
           echo "── Backend (production deps) ──"

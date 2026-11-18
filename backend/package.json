@@ -1,11 +1,11 @@
 {
   "name": "universal-api-hub-backend",
   "version": "1.0.0",
-  "description": "Universal API Hub — Backend API Server",
+  "description": "Universal API Hub \u2014 Backend API Server",
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js",
-    "dev": "nodemon src/server.js",
+    "dev": "node --watch src/server.js",
     "migrate": "node scripts/migrate.js",
     "seed": "node scripts/seed.js",
     "setup": "npm run migrate && npm run seed",
@@ -37,12 +37,16 @@
   },
   "overrides": {
     "qs": "^6.17.1",
-    "@modelcontextprotocol/sdk": "^1.32.1"
+    "@modelcontextprotocol/sdk": "^1.32.1",
+    "glob@>=9.0.0 <14.0.2": "^14.0.2",
+    "minimatch@>=7.0.0 <11.0.1": "^11.0.1",
+    "test-exclude@^7.0.0": {
+      "minimatch": "^11.0.1"
+    }
   },
   "devDependencies": {
     "eslint": "^8.57.0",
     "jest": "^30.3.0",
-    "nodemon": "^3.1.0",
     "prettier": "^3.2.5",
     "supertest": "^7.2.2"
   },
