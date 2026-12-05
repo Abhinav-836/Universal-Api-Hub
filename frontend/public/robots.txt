@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard
+Disallow: /apis
+
+Sitemap: https://universal-api-hub.vercel.app/sitemap.xml
