@@ -1,7 +1,7 @@
 {
   "name": "universal-api-hub-backend",
   "version": "1.0.0",
-  "description": "Universal API Hub \u2014 Backend API Server",
+  "description": "Universal API Hub — Backend API Server",
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js",
@@ -45,7 +45,9 @@
     }
   },
   "devDependencies": {
-    "eslint": "^8.57.0",
+    "@eslint/js": "^9.39.5",
+    "eslint": "^9.39.5",
+    "globals": "^16.5.0",
     "jest": "^30.3.0",
     "prettier": "^3.2.5",
     "supertest": "^7.2.2"
