@@ -4,6 +4,8 @@ import * as THREE from 'three';
 /**
  * Subtle Three.js particle field — fixed behind everything,
  * pointer-events: none so it never blocks interaction.
+ * Decoration only: without WebGL (old phones, blocked or crashed graphics
+ * drivers) it draws nothing and the page works as normal.
  */
 export default function ThreeBackground() {
   const mountRef = useRef(null);
@@ -12,12 +14,20 @@ export default function ThreeBackground() {
     const el = mountRef.current;
     if (!el) return;
 
+    // Three.js throws here when WebGL is missing. An error inside an effect
+    // makes React remove the whole page, so catch it and skip the particles.
+    let renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    } catch {
+      return;
+    }
+
     // Scene
     const scene    = new THREE.Scene();
     const camera   = new THREE.PerspectiveCamera(60, el.clientWidth / el.clientHeight, 0.1, 100);
     camera.position.z = 30;
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(el.clientWidth, el.clientHeight);
     renderer.setClearColor(0x000000, 0);

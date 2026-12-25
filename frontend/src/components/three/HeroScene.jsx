@@ -8,11 +8,18 @@ const HeroScene = () => {
     const container = containerRef.current;
     if (!container) return;
 
+    // No WebGL: skip the scene instead of taking the page down.
+    let renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ alpha: true });
+    } catch {
+      return;
+    }
+
     const scene = new THREE.Scene();
     scene.background = null;
     const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
     camera.position.z = 25;
-    const renderer = new THREE.WebGLRenderer({ alpha: true });
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.setPixelRatio(window.devicePixelRatio);
     container.appendChild(renderer.domElement);
